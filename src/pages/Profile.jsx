@@ -1,7 +1,12 @@
 
 import React, { useState } from 'react'
+import { useEffect } from 'react'
 
 const Profile = () => {
+
+  useEffect(() => {
+  window.scrollTo(0, 0)
+}, [])
 
   const currentUser = JSON.parse(
     localStorage.getItem('shopnest-current-user')

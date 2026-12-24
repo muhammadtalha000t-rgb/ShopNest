@@ -65,6 +65,10 @@ const initialProducts = [
 // MAIN APP
 // =====================================
 
+
+const getUserKey = (user) => {
+  return user?.id || user?.email || 'guest'
+}
 const App = () => {
   const [selectedCategory, setSelectedCategory] = useState('All')
 
@@ -76,7 +80,17 @@ const App = () => {
   // =====================================
 
   // Cart State
-  const [cart, setCart] = useState([])
+ const [cart, setCart] = useState(() => {
+  const user = JSON.parse(
+    localStorage.getItem('shopnest-current-user')
+  )
+
+  const userKey = getUserKey(user)
+
+  return JSON.parse(
+    localStorage.getItem(`shopnest-cart-${userKey}`)
+  ) || []
+})
 
   // Current User State
   const [currentUser, setCurrentUser] = useState(() => {
@@ -91,7 +105,7 @@ const [products, setProducts] = useState(() => {
   const savedProducts = JSON.parse(
     localStorage.getItem('shopnest-products')
   )
-
+ 
   if (!savedProducts) return initialProducts
 
   return savedProducts.map(product => ({
@@ -138,6 +152,15 @@ const [products, setProducts] = useState(() => {
       JSON.stringify(products)
     )
   }, [products])
+  // Save User-Specific Cart
+useEffect(() => {
+  const userKey = getUserKey(currentUser)
+
+  localStorage.setItem(
+    `shopnest-cart-${userKey}`,
+    JSON.stringify(cart)
+  )
+}, [cart, currentUser])
 
 
   // Save Orders
@@ -171,13 +194,13 @@ const [products, setProducts] = useState(() => {
 
       setCurrentUser(user)
 
-      const userKey = user?.id || user?.email || 'guest'
+const userKey = getUserKey(user)
 
-      const savedWishlist = JSON.parse(
-        localStorage.getItem(`shopnest-wishlist-${userKey}`)
-      ) || []
+const savedCart = JSON.parse(
+  localStorage.getItem(`shopnest-cart-${userKey}`)
+) || []
 
-      setWishlist(savedWishlist)
+setCart(savedCart)
     }
 
     window.addEventListener(

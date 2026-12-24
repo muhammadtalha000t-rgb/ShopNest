@@ -7,6 +7,10 @@ const Productview = ({ products, addToCart }) => {
 
   // Navigation and Product ID
   const { id } = useParams()
+  // Always open product details from the top
+useEffect(() => {
+  window.scrollTo(0, 0)
+}, [id])
   const navigate = useNavigate()
 
   // Find Product
