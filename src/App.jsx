@@ -172,15 +172,15 @@ useEffect(() => {
   }, [orders])
 
 
-  // Save User-Specific Wishlist
-  useEffect(() => {
-    const userKey = currentUser?.id || currentUser?.email || 'guest'
+// Save User-Specific Wishlist
+useEffect(() => {
+  const userKey = getUserKey(currentUser)
 
-    localStorage.setItem(
-      `shopnest-wishlist-${userKey}`,
-      JSON.stringify(wishlist)
-    )
-  }, [wishlist, currentUser])
+  localStorage.setItem(
+    `shopnest-wishlist-${userKey}`,
+    JSON.stringify(wishlist)
+  )
+}, [wishlist])
 
 
   // Detect Login, Logout and Account Switching
@@ -201,6 +201,11 @@ const savedCart = JSON.parse(
 ) || []
 
 setCart(savedCart)
+     const savedWishlist = JSON.parse(
+  localStorage.getItem(`shopnest-wishlist-${userKey}`)
+) || []
+
+setWishlist(savedWishlist)
     }
 
     window.addEventListener(
