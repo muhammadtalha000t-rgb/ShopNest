@@ -29,7 +29,8 @@ const handleLogin = (e) => {
     JSON.stringify({
       id: loggedInUser.id,
       name: loggedInUser.name,
-      email: loggedInUser.email
+      email: loggedInUser.email,
+      joinedAt: loggedInUser.joinedAt
       
     })
     

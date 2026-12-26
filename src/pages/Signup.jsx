@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'
-import { Link,useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { UserRound, Mail, LockKeyhole, ArrowRight } from 'lucide-react'
 
 const Signup = () => {
@@ -9,52 +9,50 @@ const Signup = () => {
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
 
-const navigate = useNavigate()
+  const navigate = useNavigate()
 
-const handleSignup = (e) => {
-  e.preventDefault()
+  const handleSignup = (e) => {
+    e.preventDefault()
 
-  if (password !== confirmPassword) {
-    alert('Passwords do not match!')
-    return
+    if (password !== confirmPassword) {
+      alert('Passwords do not match!')
+      return
+    }
+
+    const users = JSON.parse(localStorage.getItem('shopnest-users')) || []
+
+    const existingUser = users.find(
+      user => user.email === email.trim().toLowerCase()
+    )
+
+    if (existingUser) {
+      alert('This email is already registered!')
+      return
+    }
+
+    const newUser = {
+      id: Date.now(),
+      name,
+      email: email.trim().toLowerCase(),
+      password,
+      joinedAt: new Date().toISOString()
+    }
+
+    localStorage.setItem(
+      'shopnest-users',
+      JSON.stringify([...users, newUser])
+    )
+
+    alert('Account created successfully! Please login.')
+    navigate('/login')
   }
-
-  const users = JSON.parse(localStorage.getItem('shopnest-users')) || []
-
-  const existingUser = users.find(
-    user => user.email === email.trim().toLowerCase()
-  )
-
-  if (existingUser) {
-    alert('This email is already registered!')
-    return
-  }
-
-  const newUser = {
-    id: Date.now(),
-    name,
-    email: email.trim().toLowerCase(),
-    password
-  }
-
-  localStorage.setItem(
-    'shopnest-users',
-    JSON.stringify([...users, newUser])
-  )
-
-  alert('Account created successfully! Please login.')
-
-  navigate('/login')
-}
 
   return (
-  <section className="min-h-[calc(100vh-85px)] bg-[#F7F4EE] flex items-center justify-center px-5 py-3">
-
+    <section className="min-h-[calc(100vh-85px)] bg-[#F7F4EE] flex items-center justify-center px-5 py-3">
       <div className="w-full max-w-5xl grid md:grid-cols-2 bg-white shadow-xl rounded-2xl overflow-hidden">
 
         {/* Left Side */}
         <div className="bg-[#191919] text-white p-6 md:p-8 flex flex-col justify-center">
-
           <p className="text-[#B69A65] uppercase tracking-[4px] text-sm mb-5">
             Join ShopNest
           </p>
@@ -78,8 +76,7 @@ const handleSignup = (e) => {
         </div>
 
         {/* Right Side */}
-       <div className="p-5 md:p-7">
-
+        <div className="p-5 md:p-7">
           <div className="mb-4">
             <h2 className="text-3xl font-serif font-bold text-[#191919]">
               Create Account
@@ -179,7 +176,6 @@ const handleSignup = (e) => {
               Login
             </Link>
           </p>
-
         </div>
       </div>
     </section>
